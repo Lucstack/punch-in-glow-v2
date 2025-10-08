@@ -1,0 +1,88 @@
+import { Employee } from "@/types/employee";
+
+export const mockEmployees: Employee[] = [
+  {
+    id: "1",
+    displayName: "Maria Garcia",
+    title: "Assembly Line Operator",
+    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Maria",
+    clockedIn: false,
+  },
+  {
+    id: "2",
+    displayName: "John Smith",
+    title: "Quality Control Inspector",
+    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=John",
+    clockedIn: true,
+  },
+  {
+    id: "3",
+    displayName: "Sarah Johnson",
+    title: "Machine Operator",
+    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
+    clockedIn: false,
+  },
+  {
+    id: "4",
+    displayName: "Michael Chen",
+    title: "Warehouse Supervisor",
+    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Michael",
+    clockedIn: true,
+  },
+  {
+    id: "5",
+    displayName: "Emily Rodriguez",
+    title: "Forklift Operator",
+    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Emily",
+    clockedIn: false,
+  },
+  {
+    id: "6",
+    displayName: "David Wilson",
+    title: "Maintenance Technician",
+    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=David",
+    clockedIn: false,
+  },
+  {
+    id: "7",
+    displayName: "Lisa Brown",
+    title: "Packaging Specialist",
+    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Lisa",
+    clockedIn: true,
+  },
+  {
+    id: "8",
+    displayName: "James Martinez",
+    title: "Production Coordinator",
+    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=James",
+    clockedIn: false,
+  },
+  {
+    id: "9",
+    displayName: "Anna Lee",
+    title: "Safety Inspector",
+    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Anna",
+    clockedIn: false,
+  },
+  {
+    id: "10",
+    displayName: "Robert Taylor",
+    title: "Shipping Clerk",
+    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Robert",
+    clockedIn: true,
+  },
+  {
+    id: "11",
+    displayName: "Jennifer White",
+    title: "Line Supervisor",
+    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Jennifer",
+    clockedIn: false,
+  },
+  {
+    id: "12",
+    displayName: "Thomas Anderson",
+    title: "Equipment Operator",
+    avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=Thomas",
+    clockedIn: false,
+  },
+];

@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 28 50% 97%;
+    --foreground: 0 0% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 15%;
+
+    --primary: 348 76% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 330 25% 92%;
+    --secondary-foreground: 348 76% 47%;
+
+    --muted: 28 40% 95%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 340 82% 67%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 348 76% 47%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 28 30% 90%;
+    --input: 28 30% 90%;
+    --ring: 348 76% 47%;
+
+    --radius: 1rem;
+    
+    --success: 348 76% 47%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 348 76% 47%;
+    --warning-foreground: 0 0% 100%;
+    
+    --glow-success: 348 76% 47%;
+    --glow-warning: 348 76% 47%;
+    
+    --bob-burgundy: 348 76% 47%;
+    --bob-cream: 28 50% 97%;
+    --bob-pink: 340 82% 67%;
+    --bob-peach: 20 100% 85%;
+    --bob-yellow: 45 100% 85%;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 12%;
+    --foreground: 28 50% 97%;
+
+    --card: 0 0% 16%;
+    --card-foreground: 28 50% 97%;
+
+    --popover: 0 0% 16%;
+    --popover-foreground: 28 50% 97%;
+
+    --primary: 348 76% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 330 20% 25%;
+    --secondary-foreground: 28 50% 97%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 340 82% 67%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 348 76% 47%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 24%;
+    --input: 0 0% 24%;
+    --ring: 348 76% 47%;
+    
+    --success: 348 76% 47%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 348 76% 47%;
+    --warning-foreground: 0 0% 100%;
+    
+    --glow-success: 348 76% 47%;
+    --glow-warning: 348 76% 47%;
+    
+    --bob-burgundy: 348 76% 47%;
+    --bob-cream: 28 50% 97%;
+    --bob-pink: 340 82% 67%;
+    --bob-peach: 20 100% 85%;
+    --bob-yellow: 45 100% 85%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .glow-success {
+    box-shadow: 0 0 20px hsl(var(--glow-success) / 0.4), 0 0 40px hsl(var(--glow-success) / 0.2);
+  }
+  
+  .glow-warning {
+    box-shadow: 0 0 20px hsl(var(--glow-warning) / 0.4), 0 0 40px hsl(var(--glow-warning) / 0.2);
+  }
+  
+  .pulse-success {
+    animation: pulse-success 0.5s ease-out;
+  }
+  
+  .pulse-warning {
+    animation: pulse-warning 0.5s ease-out;
+  }
+  
+  @keyframes pulse-success {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--glow-success) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(var(--glow-success) / 0.8), 0 0 60px hsl(var(--glow-success) / 0.4);
+    }
+  }
+  
+  @keyframes pulse-warning {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--glow-warning) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(var(--glow-warning) / 0.8), 0 0 60px hsl(var(--glow-warning) / 0.4);
+    }
+  }
+}
