@@ -1,10 +1,10 @@
-import Database from "better-sqlite3";
-import { env } from "./env.js";
+import Database from 'better-sqlite3';
+import { env } from './env.js';
 
 export const db = new Database(env.DATABASE_PATH);
 
 // Enable WAL mode for better concurrent access
-db.pragma("journal_mode = WAL");
+db.pragma('journal_mode = WAL');
 
 export interface Employee {
   id: string;
@@ -15,14 +15,14 @@ export interface Employee {
 
 export interface PunchState {
   employeeId: string;
-  lastAction: "IN" | "OUT";
+  lastAction: 'IN' | 'OUT';
   lastTs: string;
 }
 
 export interface PunchQueue {
   id: number;
   employeeId: string;
-  action: "IN" | "OUT";
+  action: 'IN' | 'OUT';
   ts: string;
   source: string;
 }
@@ -76,13 +76,18 @@ export function upsertEmployees(employees: Employee[]): void {
 }
 
 export function replaceEmployees(employees: Employee[]): void {
-  const deleteAll = db.prepare("DELETE FROM employees");
+  const deleteQueue = db.prepare('DELETE FROM punch_queue');
+  const deleteState = db.prepare('DELETE FROM punch_state');
+  const deleteAll = db.prepare('DELETE FROM employees');
   const stmt = db.prepare(`
     INSERT INTO employees (id, displayName, title, avatarUrl)
     VALUES (?, ?, ?, ?)
   `);
 
   const tx = db.transaction((emps: Employee[]) => {
+    // Clean up foreign key references FIRST before deleting employees
+    deleteQueue.run();
+    deleteState.run();
     deleteAll.run();
     for (const emp of emps) {
       stmt.run(emp.id, emp.displayName, emp.title, emp.avatarUrl);
@@ -95,22 +100,22 @@ export function replaceEmployees(employees: Employee[]): void {
 export function cleanupOrphanState(): void {
   // Remove any state or queued punches that reference non-existent employees
   db.prepare(
-    "DELETE FROM punch_state WHERE employeeId NOT IN (SELECT id FROM employees)"
+    'DELETE FROM punch_state WHERE employeeId NOT IN (SELECT id FROM employees)'
   ).run();
   db.prepare(
-    "DELETE FROM punch_queue WHERE employeeId NOT IN (SELECT id FROM employees)"
+    'DELETE FROM punch_queue WHERE employeeId NOT IN (SELECT id FROM employees)'
   ).run();
 }
 
 export function listPeopleDeptEmployees(): Employee[] {
   return db
-    .prepare("SELECT * FROM employees ORDER BY displayName")
+    .prepare('SELECT * FROM employees ORDER BY displayName')
     .all() as Employee[];
 }
 
 export function setLastAction(
   employeeId: string,
-  action: "IN" | "OUT",
+  action: 'IN' | 'OUT',
   ts: string
 ): void {
   db.prepare(
@@ -126,6 +131,6 @@ export function setLastAction(
 
 export function getLastAction(employeeId: string): PunchState | undefined {
   return db
-    .prepare("SELECT * FROM punch_state WHERE employeeId = ?")
+    .prepare('SELECT * FROM punch_state WHERE employeeId = ?')
     .get(employeeId) as PunchState | undefined;
 }

@@ -101,19 +101,41 @@ export async function sendPunchToHibob(
   action: "IN" | "OUT",
   timestamp: string
 ): Promise<void> {
-  const clockInOut = action === "IN" ? "clockIn" : "clockOut";
+  const basicToken = Buffer.from(
+    `${env.HIBOB_SERVICE_USER_ID}:${env.HIBOB_API_KEY}`
+  ).toString("base64");
 
+  // Convert ISO timestamp to Houston, Texas timezone (America/Chicago)
+  const date = new Date(timestamp);
+  const localTime = date
+    .toLocaleString("en-US", {
+      timeZone: "America/Chicago",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    })
+    .replace(/(\d+)\/(\d+)\/(\d+),\s(\d+):(\d+)/, "$3-$1-$2T$4:$5"); // "2025-10-09T15:30"
+
+  // Use the attendance import API with immediate processing
   const response = await fetch(
-    `https://api.hibob.com/v1/timetracking/employees/${employeeId}/entries`,
+    `https://api.hibob.com/v1/attendance/import/immediate`,
     {
       method: "POST",
       headers: {
-        Authorization: env.HIBOB_API_KEY,
+        Authorization: `Basic ${basicToken}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        [clockInOut]: timestamp,
-        note: "Punch-in-glow tablet",
+        idType: "bobId",
+        requests: [
+          {
+            id: employeeId,
+            [action === "IN" ? "clockIn" : "clockOut"]: localTime,
+          },
+        ],
       }),
     }
   );
@@ -122,6 +144,15 @@ export async function sendPunchToHibob(
     const text = await response.text();
     throw new Error(
       `HiBob punch API error: ${response.status} ${response.statusText} - ${text}`
+    );
+  }
+
+  const result = await response.json();
+
+  // Check if the import was successful
+  if (result.status === "failed" || result.notImported > 0) {
+    throw new Error(
+      `HiBob import failed: ${result.errors?.join(", ") || "Unknown error"}`
     );
   }
 }
