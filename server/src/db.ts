@@ -76,21 +76,28 @@ export function upsertEmployees(employees: Employee[]): void {
 }
 
 export function replaceEmployees(employees: Employee[]): void {
-  const deleteQueue = db.prepare('DELETE FROM punch_queue');
-  const deleteState = db.prepare('DELETE FROM punch_state');
-  const deleteAll = db.prepare('DELETE FROM employees');
   const stmt = db.prepare(`
     INSERT INTO employees (id, displayName, title, avatarUrl)
     VALUES (?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      displayName = excluded.displayName,
+      title = excluded.title,
+      avatarUrl = excluded.avatarUrl
   `);
 
   const tx = db.transaction((emps: Employee[]) => {
-    // Clean up foreign key references FIRST before deleting employees
-    deleteQueue.run();
-    deleteState.run();
-    deleteAll.run();
+    // Upsert all employees (no need to delete first - just update)
     for (const emp of emps) {
       stmt.run(emp.id, emp.displayName, emp.title, emp.avatarUrl);
+    }
+    // Then clean up any employees that are no longer in the list
+    const employeeIds = emps.map(e => e.id).join(',');
+    if (employeeIds) {
+      db.prepare(
+        `DELETE FROM employees WHERE id NOT IN (${emps
+          .map(() => '?')
+          .join(',')})`
+      ).run(...emps.map(e => e.id));
     }
   });
 
